@@ -1,0 +1,240 @@
+from typing import final
+
+
+class Monster:
+    def __init__(self, name, hp, dmg):
+        self.__name = name
+        self.__hp = hp
+        self.__dmg = dmg
+
+    def get_name(self):
+        return self.__name
+
+    def get_hp(self):
+         return self.__hp
+
+    def get_dmg(self):
+        return self.__dmg
+
+    def set_hp(self, value):
+        self.__hp = value
+        if value < 0:
+            self.__hp = 0
+        else:
+            self.__hp = value
+
+    def is_alive(self):
+        return self.__hp > 0
+
+    def show_status(self):
+        print(f"[{self.__name}] HP {self.__hp}")
+
+    def take_damage(self, damage):
+        self.__hp -= damage
+
+    def attack(self, h):
+        h.set_hp(h.get_hp() - self.get_dmg())
+
+
+class Zombie(Monster):
+    def __init__(self, name):
+        super().__init__(name, 120, 10)
+
+    def take_damage(self, damage):
+        print(f"{self.get_name()} Теряет свою конечность!!! Получено: {damage}, HP {self.get_hp()}")
+        super().take_damage(damage)
+
+
+
+class Vampire(Monster):
+    def __init__(self, name):
+        super().__init__(name, 80, 15)
+
+    def take_damage(self, damage):
+        absorption = 5
+        final_damage = damage - absorption
+        if final_damage < 0:
+            final_damage = 0
+        print(f"{self.get_name()} Поглощает {absorption} урона!!! Получено: {final_damage}, HP {self.get_hp()}")
+        super().take_damage(final_damage)
+
+
+class Ghost(Monster):
+    def __init__(self, name):
+        super().__init__(name, 60, 20)
+
+    def take_damage(self, damage):
+        import random
+        if random.random() < 0.3:
+            print(f"{self.get_name()} уклонился, лакер!")
+        else:
+            print(f"{self.get_name()} получил урон в своё страшное хлебало!")
+            super().take_damage(damage)
+
+
+class Werewolf(Monster):
+    def __init__(self, name):
+        super().__init__(name, 100, 25)
+        self.__transformation = False
+
+    def take_damage(self, damage):
+        if not self.__transformation and self.get_hp() <= 50:
+            self.__transformation = True
+            print(f"{self.get_name()} Вы разозлили зверя, он трансформируется в оборотня!!!")
+        super().take_damage(damage)
+
+#v = Vampire("Vampire")
+#v.take_damage(30)
+#z = Zombie("Zombie")
+#z.take_damage(30)
+
+
+class Weapon:
+    def __init__(self, name):
+        self.name = name
+
+    def use(self, monster):
+        pass
+
+
+class SilverSword(Weapon):
+    def __init__(self):
+        super().__init__("Красный")
+
+    def use(self, monster):
+        damage = 30
+        print(f"Охотник бьёт {monster.get_name()} {self.name}", end=' ')
+        monster.take_damage(damage)
+
+
+class HolyWater(Weapon):
+    def __init__(self):
+        super().__init__("Синий")
+
+    def use(self, monster):
+        damage = 20
+        print(f"Охотник бьёт {monster.get_name()} {self.name}", end=' ')
+        monster.take_damage(damage)
+
+
+class CrossbowBolt(Weapon):
+    def __init__(self):
+        super().__init__("Фиолетовый")
+
+    def use(self, monster):
+        damage = 50
+        print(f"Охотник бьёт {monster.get_name()} {self.name}", end=' ')
+        monster.take_damage(damage)
+
+
+class Domain_Expension(Weapon):
+    def __init__(self):
+        super().__init__("Расширение Территории: Бесконечная Пустота")
+
+    def use(self, monster):
+        damage = 1000
+        print(f"Охотник бьёт {monster.get_name()} {self.name}", end=' ')
+        monster.take_damage(damage)
+
+
+class Hunter:
+    def __init__(self, name, hp = 300):
+        self.__name = name
+        self.__hp = hp
+        self.__weapons = []
+
+    def get_name(self):
+        return self.__name
+
+    def get_hp(self):
+        return self.__hp
+
+    def set_hp(self, value):
+        if self.__hp < value:
+            self.__hp = 0
+        else:
+            self.__hp = value
+
+    def is_alive(self):
+        return self.__hp > 0
+
+    def len_weapons(self):
+        return len(self.__weapons)
+
+    def add_weapons(self, weapons):
+        self.__weapons.append(weapons)
+
+#{self.__weapons}
+    def show_inventory(self):
+        print(f"Инвентарь {self.get_name()}: ")
+        for i, w in enumerate(self.__weapons):
+            print(f"{i}. {w.name}")
+
+    def attack(self, weapon_index, monster):
+        if 0 <= weapon_index < len(self.__weapons):
+            self.__weapons[weapon_index].use(monster)
+
+    def take_damage(self, damage):
+        self.__hp -= damage
+
+
+
+#Охотник
+#h = Hunter("Ван Хельсинг")
+#h.add_weapons(SilverSword())
+#h.add_weapons(HolyWater())
+#h.add_weapons(CrossbowBolt())
+#h.show_inventory()
+#Монстры
+#z = Zombie("Zombie")
+#v = Vampire("Vampire")
+#g = Ghost("Ghost")
+#w = Werewolf("Werewolf")
+
+def start_game():
+    h = Hunter("Сатору Годжо")
+    h.add_weapons(SilverSword())
+    h.add_weapons(HolyWater())
+    h.add_weapons(CrossbowBolt())
+    h.add_weapons(Domain_Expension())
+    h.show_inventory()
+    # Монстры
+    bosses = [Zombie("Зомбитятина"),
+    Vampire("Кровавый засос"),
+    Ghost("Тонированное стекло"),
+    Werewolf("Псина")
+    ]
+    for boss in bosses:
+        print(f"Осторожно! Перед тобой {boss.get_name()}, он многих уже убил")
+        print(f'Эта тварь имеет {boss.get_hp()} Здоровья и бьёт сильно: {boss.get_dmg()} урона')
+
+        while boss.is_alive() and h.is_alive():
+            print(f'У {h.get_name()} осталось {h.get_hp()} ХП')
+            h.show_inventory()
+
+            try:
+                import random
+                choice = random.randint(0, 3)
+                if 0 <= choice <= h.len_weapons():
+                    h.attack(choice, boss)
+                else:
+                    continue
+            except ValueError:
+                continue
+
+            boss.attack(h)
+
+            if not h.is_alive():
+                print(f'{h.get_name()} Умер,\nТы проиграл,\nНе отчаивайся, попробуй позже! ')
+                break
+            print(f'\nИтог\n{h.get_name()} HP: {h.get_hp()}\n{boss.get_name()} HP: {boss.get_hp()}')
+
+        if not h.is_alive():
+            break
+
+    if h.is_alive():
+        print(f'{h.get_name()} сумел убить каждую тварь(это было очевидно), он СИЛЬНЕЙШИЙ')
+    else:
+        print(f'{h.get_name()} Был слит ради сюжета, он навсегда в наших сердцах, он СИЛЬНЕЙШИЙ')
+
+start_game()
