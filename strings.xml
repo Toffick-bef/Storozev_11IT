@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Переходы между Activity</string>
+    <string name="main_title">Приветствие</string>
+    <string name="name_hint">Введите имя</string>
+    <string name="age_hint">Введите возраст</string>
+    <string name="show_greeting">Показать приветствие</string>
+    <string name="result_placeholder">Здесь появится результат</string>
+    <string name="hello_placeholder">Привет!</string>
+    <string name="text_hint">Введите произвольный текст</string>
+    <string name="return_result">Вернуть результат</string>
+    <string name="close">Закрыть</string>
+    <string name="fill_fields">Заполните имя и возраст</string>
+    <string name="hello_format">Привет, %1$s! Тебе %2$s лет.</string>
+    <string name="answer_format">Ответ: %1$s</string>
+</resources>
